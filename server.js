@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import envData from "./env.js";
 import databasePool from "./src/config/database.js";
 import globalErrorHandler from "./src/middleware/globalErrorHandler.js";
@@ -18,6 +19,7 @@ import userRouter from "./src/routes/userRoutes.js";
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 const port = envData.port;
 
