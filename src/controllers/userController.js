@@ -5,14 +5,20 @@ const emailRegex = /^\S+@\S+\.\S+$/;
 
 
 export const createUser = async (req, res) => {
-  const { full_name, email, password, role } = req.body || {};
+  const { full_name, email, mobile_number, password, role } = req.body || {};
 
-  if (!full_name?.trim() || !email?.trim() || !password || !role) {
+  if (
+    !full_name?.trim() ||
+    !email?.trim() ||
+    !mobile_number?.trim() ||
+    !password ||
+    !role
+  ) {
     return res.status(400).json({
       success: false,
       statusCode: 400,
       message: "All fields are required",
-    }); 
+    });
   }
 
   if (!emailRegex.test(email.trim())) {
@@ -20,6 +26,14 @@ export const createUser = async (req, res) => {
       success: false,
       statusCode: 400,
       message: "Valid email is required",
+    });
+  }
+
+  if (!/^\+?[0-9]{10,15}$/.test(mobile_number.trim())) {
+    return res.status(400).json({
+      success: false,
+      statusCode: 400,
+      message: "Valid mobile number is required",
     });
   }
 
@@ -46,13 +60,14 @@ export const createUser = async (req, res) => {
 
     const userResult = await databasePool.query(
       `INSERT INTO public.users
-       (tenant_id, full_name, email, password_hash, role)
-       VALUES ($1, $2, $3, $4, $5)
-       RETURNING user_id, tenant_id, full_name, email, role, created_at`,
+       (tenant_id, full_name, email, mobile_number, password_hash, role)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING user_id, tenant_id, full_name, email, mobile_number, role, created_at`,
       [
         tenantId,
-        full_name,
-        email,
+        full_name.trim(),
+        email.trim(),
+        mobile_number.trim(),
         passwordHash,
         role,
       ]
@@ -69,9 +84,9 @@ export const createUser = async (req, res) => {
 
     if (error.code === "23505") {
       return res.status(409).json({
-        success: false,
+        success: true,
         statusCode: 409,
-        message: "Email already exists",
+        message: "Email or mobile number already exists",
       });
     }
 
