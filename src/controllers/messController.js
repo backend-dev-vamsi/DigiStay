@@ -519,7 +519,6 @@ export const createWeeklyMenu = async (req, res) => {
     }
 };
 
-
 export const getAllWeeklyMenu = async (req, res) => {
     const schemaName = req.tenant.schema_name;
 
@@ -575,7 +574,6 @@ export const getAllWeeklyMenu = async (req, res) => {
         });
     }
 };
-
 
 export const getWeeklyMenuById = async (req, res) => {
     const { weeklyMenuId } = req.params;
@@ -651,7 +649,6 @@ export const getWeeklyMenuById = async (req, res) => {
         });
     }
 };
-
 
 export const updateWeeklyMenu = async (req, res) => {
     const { weeklyMenuId } = req.params;

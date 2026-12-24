@@ -118,7 +118,7 @@ export const createHosteller = async (req, res) => {
             message: "Internal server error"
         });
     }
-};
+}; 
 
 // GET hostellers
 export const getHostellers = async (req, res) => {
