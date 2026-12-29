@@ -13,7 +13,7 @@ const tenantMiddleware = async (req, res, next) => {
 
   try {
     const tenantResult = await databasePool.query(
-      `SELECT tenant_id, hostel_name, schema_name
+      `SELECT tenant_id, schema_name
        FROM public.tenants
        WHERE tenant_id = $1
        AND status = 'ACTIVE'`,
