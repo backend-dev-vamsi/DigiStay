@@ -448,8 +448,17 @@ export const deleteHosteller = async (req, res) => {
             message: "Hosteller deleted successfully",
             data: hostellerResult.rows[0]
         });
+
     } catch (error) {
         console.error("Delete hosteller error:", error);
+
+        if (error.code === "23503") {
+            return res.status(409).json({
+                success: false,
+                statusCode: 409,
+                message: "Hosteller Allocated to a room, cannot delete"
+            });
+        }
 
         return res.status(500).json({
             success: false,
